@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Астафьева Варвара Викторовна — резюме</title>
+  <style>
+    :root{
+      --bg1:#eaf2ff; --bg2:#e6f6ff; --bg3:#eef7ff;
+      --paper:#ffffff; --paper2:#fbfdff;
+      --text:#0f172a; --muted:#5b6476;
+      --line: rgba(15,23,42,.10);
+      --shadow: 0 16px 38px rgba(15,23,42,.10);
+      --shadow2: 0 10px 22px rgba(15,23,42,.08);
+      --accent:#2563eb; --accent2:#0ea5e9;
+      --radius:18px; --radius2:14px;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      line-height:1.45;
+      background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:920px;margin:34px auto;padding:0 18px 56px}
+    .topbar{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+    .pill{
+      display:inline-flex;gap:10px;align-items:center;padding:10px 12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.72);
+      border-radius:999px;
+      color:var(--muted);
+      box-shadow:0 8px 18px rgba(15,23,42,.06);
+      font-size:14px;
+    }
+    .pill b{color:var(--text);font-weight:650}
+    .pill .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow:0 0 0 4px rgba(37,99,235,.12)
+    }
+
+    .stack{display:flex;flex-direction:column;gap:14px}
+
+    .card{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:var(--paper);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .card.soft{background:linear-gradient(180deg,var(--paper),var(--paper2))}
+    .card .header{
+      padding:20px 22px;
+      background:linear-gradient(180deg,rgba(37,99,235,.10),rgba(255,255,255,0));
+      border-bottom:1px solid var(--line);
+    }
+    .card .inner{padding:22px}
+
+    .highlight{position:relative;padding-left:14px}
+    .highlight::before{
+      content:"";
+      position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:999px;
+      background:linear-gradient(180deg,var(--accent),var(--accent2));
+    }
+
+    h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:.2px}
+    .role{margin-top:8px;color:var(--muted);font-size:15px}
+
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .chip{
+      padding:8px 10px;border-radius:12px;border:1px solid var(--line);
+      background:rgba(15,23,42,.02);font-size:13px;color:var(--muted)
+    }
+    .chip b{color:var(--text);font-weight:650}
+
+    .salary{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .tag{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:10px 12px;border-radius:999px;
+      border:1px solid rgba(37,99,235,.22);
+      background:rgba(37,99,235,.08);
+      font-size:13px;color:var(--muted)
+    }
+    .tag strong{color:var(--text);font-weight:650}
+    .tag .money{font-family:var(--mono);font-weight:800;color:var(--text)}
+    .small{font-size:12.5px;color:var(--muted)}
+
+    /* Contacts: NO hover/animation */
+    .contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .contact{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:var(--radius2);
+      padding:12px;
+      display:flex;gap:10px;align-items:flex-start;
+      box-shadow:0 10px 20px rgba(15,23,42,.06);
+    }
+    .contact .ico{
+      width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+      background:rgba(37,99,235,.10);border:1px solid rgba(37,99,235,.20)
+    }
+    .contact .lbl{font-size:12px;color:var(--muted);margin-bottom:2px}
+    .contact .val{font-size:14px;color:var(--text);word-break:break-word}
+
+    h2{margin:0 0 12px;font-size:18px;letter-spacing:.2px}
+    h3{margin:0 0 8px;font-size:15px}
+    .divider{height:1px;background:var(--line);margin:14px 0}
+
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{
+      padding:8px 10px;border-radius:999px;border:1px solid var(--line);
+      background:rgba(15,23,42,.02);font-size:13px;color:var(--text);white-space:nowrap
+    }
+    .skill.accent{border-color:rgba(37,99,235,.25);background:rgba(37,99,235,.08);font-weight:600}
+    .skill.gray{color:var(--muted)}
+
+    .job{
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      padding:14px;
+      background:rgba(15,23,42,.02);
+      box-shadow:var(--shadow2);
+      margin-bottom:12px;
+    }
+    .job:last-child{margin-bottom:0}
+    .job .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+    .job .title{font-weight:800}
+    .job .where,.job .dates{font-size:13px;color:var(--muted)}
+
+    .list{margin:0;padding-left:18px}
+    .list li{margin:6px 0}
+    .list li::marker{color:rgba(37,99,235,.95)}
+
+    .kv{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap: 10px 14px;
+      align-items:start;
+      font-size:14px;
+    }
+    .kv .k{color:var(--muted)}
+    .kv .v{color:var(--text)}
+    @media (max-width:720px){
+      .contacts{grid-template-columns:1fr}
+      .kv{grid-template-columns: 1fr}
+    }
+    @media print{
+      body{background:#fff}
+      .wrap{margin:0;padding:0}
+      .pill{display:none}
+      .card,.job,.contact{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="pill"><span class="dot"></span> Резюме • <b>обновлено 27.02.2026</b></div>
+    <div class="pill">Формат: <b>офис / гибрид / удалённо</b></div>
+  </div>
+
+  <div class="stack">
+    <!-- Header -->
+    <section class="card soft" aria-label="Шапка">
+      <div class="header">
+        <div class="highlight">
+          <h1>Астафьева Варвара Викторовна</h1>
+          <div class="role">AI-контент-специалист • цифровые коммуникации • лендинги • SEO</div>
+
+          <div class="meta">
+            <div class="chip"><b>Женщина</b>, 21 год • 14 июля 2004</div>
+            <div class="chip">Проживает: <b>Москва</b></div>
+            <div class="chip">Гражданство: <b>Россия</b> • Разрешение на работу: <b>Россия</b></div>
+            <div class="chip">Переезд: <b>нет</b> • Командировки: <b>редко</b></div>
+          </div>
+
+          <div class="salary">
+            <div class="tag"><strong>Ожидаемая зарплата:</strong> <span class="money">80&nbsp;000 ₽</span> <span class="small">на руки</span></div>
+            <div class="small">Тип занятости: <b style="color:var(--text);font-weight:650;">полная</b> • Время в пути: <b style="color:var(--text);font-weight:650;">не важно</b></div>
+          </div>
+
+          <div class="contacts" aria-label="Контакты">
+            <div class="contact">
+              <div class="ico">📞</div>
+              <div>
+                <div class="lbl">Телефон</div>
+                <div class="val">+7 (925) 368-06-21</div>
+              </div>
+            </div>
+            <div class="contact">
+              <div class="ico">✉️</div>
+              <div>
+                <div class="lbl">Email (предпочтительный способ связи)</div>
+                <div class="val">varya.ast14072004@list.ru</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Desired position -->
+    <section class="card" aria-label="Желаемая должность">
+      <div class="inner">
+        <h2>Желаемая должность</h2>
+        <div class="kv">
+          <div class="k">Должность</div><div class="v"><b>AI-контент-специалист</b></div>
+          <div class="k">Специализации</div>
+          <div class="v">
+            Event-менеджер • SMM-менеджер/контент-менеджер • Бизнес-аналитик • Копирайтер/редактор/корректор • Менеджер по маркетингу/интернет-маркетолог
+          </div>
+          <div class="k">Формат</div><div class="v">На месте работодателя • удалённо • гибрид</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="card" aria-label="Навыки">
+      <div class="inner">
+        <h2>Навыки</h2>
+        <div class="skills">
+          <span class="skill accent">Digital-маркетинг</span>
+          <span class="skill accent">Контент-маркетинг</span>
+          <span class="skill accent">SEO-контент</span>
+          <span class="skill accent">AI-инструменты для маркетинга и контента</span>
+          <span class="skill">Создание промо-страниц</span>
+          <span class="skill">Создание визуалов и баннеров с помощью ИИ</span>
+          <span class="skill">HTML</span>
+          <span class="skill">Markdown</span>
+          <span class="skill">Верстка</span>
+          <span class="skill">CMS</span>
+          <span class="skill">WordPress</span>
+          <span class="skill">Яндекс.Метрика</span>
+          <span class="skill">Яндекс.Директ</span>
+          <span class="skill">Копирайтинг</span>
+          <span class="skill">SEO-копирайтинг</span>
+          <span class="skill">Написание статей</span>
+          <span class="skill">Наполнение контентом</span>
+          <span class="skill">Администрирование сайта</span>
+          <span class="skill">Согласование и публикация отзывов</span>
+          <span class="skill">Обработка изображений</span>
+          <span class="skill gray">Работа с большим объёмом информации</span>
+          <span class="skill gray">ИИ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="card" aria-label="Опыт работы">
+      <div class="inner">
+        <h2>Опыт работы</h2>
+
+        <article class="job">
+          <div class="top">
+            <div>
+              <div class="title">Специалист блока «Цифровой бизнес»</div>
+              <div class="where">Альфа Капитал • Москва • www.alfacapital.ru</div>
+            </div>
+            <div class="dates">Апрель 2025 — настоящее время (11 месяцев)</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3>Обязанности</h3>
+          <ul class="list">
+            <li>Создание промо-страниц Яндекс для лендингов инвестиционных продуктов с использованием ИИ.</li>
+            <li>Подготовка контента для лендингов и продуктовых страниц.</li>
+            <li>Генерация визуалов, баннеров и иллюстраций для digital-материалов с помощью ИИ.</li>
+            <li>Верстка страниц для продуктовых обзоров с использованием ИИ (HTML, Markdown).</li>
+            <li>Работа с административной панелью сайта, публикация и обновление материалов.</li>
+            <li>Подготовка SEO-статей для раздела «Полезные материалы».</li>
+            <li>Адаптация контента под требования поисковых систем и бизнес-задачи.</li>
+            <li>Работа с контентом в рамках бренд-гайдов и дизайн-системы компании.</li>
+            <li>Поддержка и обновление контента по инвестиционным продуктам.</li>
+            <li>Согласование и публикация отзывов о компании.</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <h3>Достижения</h3>
+          <ul class="list">
+            <li>Ускорила подготовку промо-страниц и контента за счёт внедрения ИИ-инструментов.</li>
+            <li>Повысила эффективность производства контента без привлечения внешних подрядчиков.</li>
+            <li>Участвовала в запуске и поддержке лендингов инвестиционных продуктов.</li>
+            <li>Обеспечила регулярное наполнение раздела «Новости и аналитика» SEO-контентом и информационными материалами.</li>
+            <li>Сократила сроки подготовки визуальных материалов для digital-каналов.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="top">
+            <div>
+              <div class="title">Куратор по русскому языку</div>
+              <div class="where">Умскул • Казань • umschool.net</div>
+            </div>
+            <div class="dates">Март 2025 — Февраль 2026 (1 год)</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <ul class="list">
+            <li>Проверяла письменные работы учеников, проводила созвоны с разъяснением темы.</li>
+            <li>Проверяла успеваемость и своевременность оплаты от учеников.</li>
+            <li>Готовила презентации для вебинаров.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="card" aria-label="Образование">
+      <div class="inner">
+        <h2>Образование</h2>
+        <div class="job" style="margin-bottom:0;">
+          <div class="top">
+            <div>
+              <div class="title">Российский государственный университет нефти и газа (НИУ) им. И.М. Губкина</div>
+              <div class="where">Москва</div>
+            </div>
+            <div class="dates">2026 • неоконченное высшее</div>
+          </div>
+          <div class="small" style="margin-top:6px;">
+            Институт/факультет: Комплексной безопасности топливно-энергетического комплекса<br/>
+            Направление: <b style="color:var(--text);font-weight:650;">Бизнес-информатика</b> (бакалавр бизнес-информатики)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section class="card" aria-label="Курсы">
+      <div class="inner">
+        <h2>Повышение квалификации, курсы</h2>
+        <div class="job" style="margin-bottom:0;">
+          <div class="top">
+            <div>
+              <div class="title">Оператор беспилотных авиационных систем</div>
+              <div class="where">РГУ нефти и газа (НИУ) им. И.М. Губкина</div>
+            </div>
+            <div class="dates">2025</div>
+          </div>
+          <div class="small" style="margin-top:6px;">
+            Оператор беспилотных авиационных систем (с максимальной взлетной массой 30 килограммов и менее).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Languages & Driving -->
+    <section class="card" aria-label="Дополнительно">
+      <div class="inner">
+        <h2>Дополнительно</h2>
+        <div class="kv">
+          <div class="k">Язык</div><div class="v">Русский — <b>родной</b></div>
+          <div class="k">Права</div><div class="v">Категория <b>B</b></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+</body>
+</html>
